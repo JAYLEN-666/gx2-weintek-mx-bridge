@@ -1,0 +1,33 @@
+[build-system]
+requires = ["setuptools>=68"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "gx2-weintek-mx-bridge"
+version = "1.0.0"
+description = "Real-time Modbus TCP <-> MX Component V5 gateway bridging Mitsubishi GX Simulator2 (GX Works2) and Weintek EasyBuilder Pro Online Simulation."
+readme = "README.md"
+license = { text = "MIT" }
+requires-python = ">=3.10"
+keywords = [
+    "plc",
+    "mitsubishi",
+    "fx3u",
+    "gx-works2",
+    "gx-simulator2",
+    "mx-component",
+    "weintek",
+    "easybuilder-pro",
+    "modbus-tcp",
+    "hmi",
+]
+dependencies = [
+    "comtypes>=1.4.0; platform_system == 'Windows'",
+]
+
+[project.scripts]
+gx2-weintek-gateway = "gx2_weintek_bridge.modbus_gateway:main"
+gx2-mx-cli = "gx2_weintek_bridge.mx_bridge:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
